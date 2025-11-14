@@ -1,0 +1,39 @@
+# The below, it's a post request
+# To test if can post data on the server.
+POST http://localhost:3001/api/persons HTTP/1.1
+Content-Type: application/json
+
+{
+    "name":"Daniel Pena",
+    "number":"7124-4328"
+}
+
+###
+POST http://localhost:3001/api/persons HTTP/1.1
+Content-Type: application/json
+
+{
+    "name":null,
+    "number":"7124-4328"
+}
+
+###
+POST http://localhost:3001/api/persons HTTP/1.1
+Content-Type: application/json
+
+{
+    "name":"Danny",
+    "number":null
+}
+
+# The test below is used to create a conflict
+# for repeated names since they're not allowed in 
+# in this api
+###
+POST http://localhost:3001/api/persons HTTP/1.1
+Content-Type: application/json
+
+{
+    "name":"Daniel Pena",
+    "number":"7777-7777"
+}
